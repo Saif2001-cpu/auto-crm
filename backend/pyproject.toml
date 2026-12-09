@@ -1,0 +1,8 @@
+[project]
+name = "fieldwork-auto-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115,<1", "pymongo>=4.13,<5", "uvicorn>=0.34,<1"]
+
+[dependency-groups]
+dev = ["httpx>=0.28,<1", "pytest>=8,<10"]

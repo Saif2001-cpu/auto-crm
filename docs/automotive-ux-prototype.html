@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172237" />
+    <link rel="icon" href="data:," />
+    <title>Fieldwork CRM · Indiranagar · INR</title>
+    <style>
+:root {
+  --ink: #172235;
+  --muted: #5c687b;
+  --soft: #e2e7ee;
+  --paper: #f2f5f9;
+  --surface: #ffffff;
+  --accent: #2457e8;
+  --accent-hover: #1943c0;
+  --deep: #141d2d;
+  --shadow: 0 18px 60px #111d3524;
+  --ui: 'Inter', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.5 var(--ui);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+button:disabled { cursor: default; opacity: .55; }
+button, a, input, textarea, select { touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #537cf5;
+  outline-offset: 3px;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 650; letter-spacing: -.045em; }
+h2 { font-size: 17px; line-height: 1.3; font-weight: 650; letter-spacing: -.025em; }
+h3 { font-size: 14px; font-weight: 650; }
+.app { min-height: 100vh; display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 26px 16px 18px;
+  border-right: 1px solid var(--soft);
+  background: white;
+  z-index: 5;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 6px; font-size: 23px; font-weight: 750; letter-spacing: -.055em; }
+.mark {
+  width: 30px;
+  height: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  background: var(--accent);
+  border-radius: 6px;
+  padding-left: 7px;
+}
+.mark i { display: block; height: 3px; background: white; transform: skew(-25deg); }
+.mark i:nth-child(1) { width: 17px; }
+.mark i:nth-child(2) { width: 12px; }
+.mark i:nth-child(3) { width: 7px; }
+.tenant { background: #f6f8fc; border: 1px solid var(--soft); border-radius: 8px; padding: 13px 14px; }
+.tenant strong, .profile strong { display: block; font-size: 13px; font-weight: 650; }
+.tenant small, .profile small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+.nav-title { margin: 0 12px 9px; color: #707b8b; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.navitem {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  margin-bottom: 3px;
+  border-radius: 6px;
+  text-align: left;
+  color: #4c586b;
+  font-size: 13px;
+  font-weight: 550;
+}
+.navitem:hover { background: #f3f6fc; color: var(--ink); }
+.navitem[aria-current='page'] { background: #eaf0ff; color: #204dc8; font-weight: 700; }
+.navitem[aria-current='page']::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: var(--accent); }
+.sideend { margin-top: auto; }
+.demo { display: flex; align-items: center; gap: 7px; padding: 8px 4px; color: var(--muted); font-size: 10px; }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #4d73d8; }
+.profile { display: flex; gap: 10px; align-items: center; padding: 15px 4px 0; border-top: 1px solid var(--soft); }
+.avatar { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: #eaf0ff; color: #244fc4; font-size: 12px; font-weight: 700; }
+.content { min-width: 0; }
+.topbar { height: 66px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 32px; border-bottom: 1px solid var(--soft); background: white; }
+.crumb { display: flex; gap: 14px; align-items: center; font-size: 12px; color: var(--muted); }
+.crumb strong { padding-left: 14px; border-left: 1px solid #d8dee8; color: var(--ink); font-weight: 600; }
+.hint { font-size: 12px; line-height: 1.6; color: var(--muted); }
+.page { max-width: 1700px; margin: 0 auto; padding: 28px 32px 48px; }
+.pagehead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 30px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(112deg, #172237 0%, #172237 65%, #243b67 100%);
+}
+.smallcaps { font-size: 10px; text-transform: uppercase; letter-spacing: .13em; font-weight: 650; color: #adc2eb; margin-bottom: 9px; }
+.sub { margin-top: 9px; color: #bdc9de; font-size: 12px; max-width: 680px; }
+.primary, .outline, .action, .navtoggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background .12s;
+}
+.primary { background: var(--accent); color: white; border: 1px solid var(--accent); }
+.primary:hover { background: var(--accent-hover); }
+.pagehead .primary { background: #fff; color: #233f82; border-color: white; }
+.pagehead .primary:hover { background: #eaf0ff; }
+.outline { background: white; border: 1px solid #d8dfe9; box-shadow: 0 1px 2px #17223504; }
+.outline:hover { background: #f2f5fc; border-color: #b4c4e6; }
+.action { padding: 4px 0; color: var(--accent); }
+.action:hover { text-decoration: underline; }
+.card { min-width: 0; background: white; border: 1px solid var(--soft); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 4px #16263f02; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+.metric { position: relative; padding: 18px 22px; text-align: left; border-top: 3px solid #bcc9e0; }
+.metric:first-child { border-top-color: var(--accent); }
+.metric small { display: block; color: var(--muted); font-size: 11px; font-weight: 550; }
+.metric strong { display: block; font-size: clamp(24px, 2.6vw, 34px); font-weight: 650; line-height: 1.2; letter-spacing: -.045em; margin-top: 12px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+button.metric:hover { border-color: #9db6f2; background: #fafbff; }
+.workspace-layout { display: grid; grid-template-columns: minmax(0, 1fr) 318px; gap: 20px; align-items: start; }
+.workspace-main, .workspace-rail { display: grid; gap: 20px; min-width: 0; }
+.sectionpad { padding: 20px; }
+.sectionhead { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; }
+.sectionhead .action { font-size: 11px; }
+.sectionhead p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.listrow { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-top: 1px solid var(--soft); min-width: 0; }
+.listmain { flex: 1; min-width: 0; }
+.listmain strong { display: block; font-size: 13px; font-weight: 650; }
+.listmain small { display: block; font-size: 11px; color: var(--muted); margin-top: 5px; }
+.customer-monogram { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 1px solid #e0e7f4; border-radius: 7px; color: #4f6183; background: #f4f7fc; font-size: 11px; font-weight: 650; }
+.queue-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; }
+.queue-meta .badge { padding: 2px 7px; }
+.queue-item .outline { align-self: center; }
+.agenda-time { font-size: 18px; font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; padding-bottom: 14px; border-bottom: 1px solid var(--soft); }
+.agenda-time small { font-size: 10px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+.agenda-item { padding: 15px 0; border-bottom: 1px solid var(--soft); }
+.agenda-item strong { display: block; font-size: 13px; }
+.agenda-item p { color: var(--muted); font-size: 11px; margin: 4px 0 12px; }
+.readiness-item { padding: 17px 0; border-top: 1px solid var(--soft); }
+.readiness-item:first-of-type { border-top: 0; }
+.readiness-item .listrow { padding: 0; border: 0; }
+.readiness-bar { margin-top: 14px; height: 5px; background: #ecf0f6; border-radius: 3px; overflow: hidden; }
+.readiness-bar span { display: block; height: 100%; background: var(--accent); }
+.readiness-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; margin-top: 8px; }
+.stock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stock-summary { padding: 14px; background: #f6f8fc; border-radius: 6px; border: 1px solid #e9edf5; }
+.stock-summary strong { display: block; margin-top: 7px; font-size: 22px; font-weight: 650; }
+.stock-summary small { font-size: 11px; color: var(--muted); }
+.toolbar { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.searchfield { display: flex; align-items: center; width: 360px; max-width: 100%; }
+.searchfield input { width: 100%; height: 40px; padding: 10px 13px; border: 1px solid #cfd8e6; border-radius: 6px; background: white; }
+.toolbar .field { min-width: 150px; }
+.tablewrap { overflow: auto; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; font-size: 12px; }
+th { color: #64718a; font-size: 10px; font-weight: 650; letter-spacing: .045em; text-transform: uppercase; background: #f8fafd; padding: 13px 18px; border-bottom: 1px solid var(--soft); }
+td { padding: 16px 18px; border-bottom: 1px solid #edf0f5; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafbfe; }
+td .outline + .outline { margin-left: 6px; }
+.badge { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid #dbe4f3; border-radius: 4px; font-size: 10px; font-weight: 600; color: #486182; background: #f3f6fb; white-space: nowrap; }
+.badge[data-status='Qualified'], .badge[data-status='Issued'], .badge[data-status='Scheduled'] { color: #244fc8; border-color: #cfddff; background: #eff4ff; }
+.badge[data-status='Converted'], .badge[data-status='Accepted'], .badge[data-status='Completed'], .badge[data-status='Delivered'], .badge[data-status='Available'] { color: #236249; border-color: #cde6db; background: #eff8f3; }
+.badge[data-status='Pending approval'], .badge[data-status='Allocated'], .badge[data-status='Confirmed'] { color: #835015; border-color: #efdfc0; background: #fdf7eb; }
+.badge[data-status='Lost'], .badge[data-status='Cancelled'] { color: #9f3642; border-color: #eed0d5; background: #fcf2f3; }
+.notice, .hintbox { padding: 14px 16px; margin-bottom: 18px; color: #3f5680; background: #eef3fe; border: 1px solid #dce7ff; border-radius: 7px; font-size: 12px; line-height: 1.6; }
+.blocker { color: #a53e31; }
+.sumline { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--soft); font-size: 12px; }
+.sumline span:last-child { text-align: right; }
+.flexactions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+.stack { display: grid; gap: 17px; }
+.field { display: grid; gap: 7px; font-size: 12px; font-weight: 600; min-width: 0; }
+.field input, .field select, .field textarea { width: 100%; border: 1px solid #cbd5e4; background: white; border-radius: 6px; padding: 10px 11px; font-size: 13px; font-weight: 400; }
+.field textarea { resize: vertical; }
+input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
+.field input[type='hidden'] { display: none; }
+.checklabel { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: var(--muted); }
+.checklist { display: grid; gap: 14px; }
+.checklist label { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; margin: 0 0 20px; }
+.facts div { min-width: 0; }
+.facts dt { color: var(--muted); font-size: 10px; margin-bottom: 5px; }
+.facts dd { margin: 0; font-size: 13px; font-weight: 550; overflow-wrap: anywhere; }
+.dialog { width: min(600px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid #d7e0ed; border-radius: 12px; box-shadow: var(--shadow); color: var(--ink); background: white; overflow-y: auto; }
+.dialog::backdrop { background: #0b163c80; backdrop-filter: blur(3px); }
+.dialoghead { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 26px; border-bottom: 1px solid var(--soft); }
+.dialoghead .outline { min-height: 30px; }
+.dialogbody { padding: 24px 26px; }
+.dialogfoot { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 9px; border-top: 1px solid var(--soft); padding: 16px 26px; background: #f8fafd; }
+.dialog .tablewrap { margin: 0 -10px; }
+.err { background: #fff0f1; border: 1px solid #f0cbd1; color: #9e273c; border-radius: 6px; padding: 11px 13px; font-size: 12px; }
+.err:empty { display: none; }
+.empty { color: var(--muted); padding: 24px; font-size: 12px; }
+.toast { position: fixed; bottom: 20px; left: calc(50% + 116px); transform: translateX(-50%); max-width: min(500px, calc(100% - 32px)); padding: 13px 18px; background: var(--deep); border: 1px solid #45526d; border-radius: 8px; color: white; font-size: 12px; box-shadow: var(--shadow); z-index: 12; pointer-events: none; }
+.toast:empty { display: none; }
+.skip { position: fixed; top: 5px; left: 6px; transform: translateY(-140%); padding: 10px; background: white; color: var(--accent); z-index: 99; }
+.skip:focus { transform: none; }
+[hidden] { display: none !important; }
+.shade, .navtoggle, .mobile-close { display: none; }
+@media (max-width: 1150px) {
+  .app { grid-template-columns: 200px minmax(0, 1fr); }
+  .page { padding: 24px; }
+  .topbar { padding: 0 24px; }
+  .workspace-layout { grid-template-columns: minmax(0, 1fr) 270px; gap: 16px; }
+  .metric { padding: 16px; }
+  .sectionpad { padding: 18px; }
+}
+@media (max-width: 950px) {
+  .workspace-layout { grid-template-columns: 1fr; }
+  .workspace-rail { grid-template-columns: 1fr 1fr; align-items: start; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pagehead { padding: 24px; }
+}
+@media (max-width: 780px) {
+  .app { display: block; }
+  .sidebar { position: fixed; inset: 0 auto 0 0; width: min(270px, 85vw); transform: translateX(-105%); visibility: hidden; z-index: 8; }
+  .app.navopen .sidebar { transform: none; visibility: visible; }
+  .navopen .shade { display: block; position: fixed; inset: 0; background: #14223a80; z-index: 7; }
+  .mobile-close { display: block; margin-left: auto; font-size: 24px; color: var(--muted); }
+  .navtoggle { display: inline-flex; border: 1px solid var(--soft); padding: 4px 8px; min-height: 32px; }
+  .page { padding: 20px 16px 40px; }
+  .topbar { padding: 0 16px; height: 58px; }
+  .crumb > span:first-of-type { display: none; }
+  .crumb strong { padding-left: 0; border-left: 0; }
+  .topbar .hint { font-size: 10px; }
+  .pagehead { padding: 24px 20px; flex-wrap: wrap; gap: 18px; }
+  .pagehead h1 { font-size: 29px; }
+  .pagehead .sub { font-size: 12px; }
+  .toast { left: 50%; }
+}
+@media (max-width: 520px) {
+  .workspace-rail { grid-template-columns: 1fr; }
+  .metrics { gap: 10px; margin-bottom: 16px; }
+  .metric { padding: 15px; }
+  .metric strong { font-size: 27px; }
+  .sectionpad { padding: 18px; }
+  .sectionhead { flex-wrap: wrap; gap: 8px; }
+  .queue-item { gap: 10px; flex-wrap: wrap; }
+  .queue-item .listmain { flex-basis: calc(100% - 50px); }
+  .queue-item .outline { margin-left: 44px; }
+  .stock-grid { gap: 8px; }
+  .stock-summary { padding: 12px 10px; }
+  .stock-summary small { font-size: 10px; }
+  .facts { gap: 17px; }
+  .dialog { max-height: calc(100dvh - 24px); width: calc(100% - 24px); }
+  .dialoghead, .dialogbody, .dialogfoot { padding-left: 18px; padding-right: 18px; }
+  .flexactions .outline, .flexactions .primary { white-space: normal; }
+  .sumline { flex-wrap: wrap; gap: 6px; }
+  .sumline span:last-child { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+</style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Fieldwork<button
+            class="mobile-close"
+            data-act="navclose"
+            aria-label="Close navigation"
+          ></button>
+        </div>
+        <div class="tenant">
+          <span class="tenantbadge" data-icon="building"></span>
+          <div><strong>Horizon Motors</strong><small>Indiranagar · INR</small></div>
+        </div>
+        <nav aria-label="Main">
+          <div class="nav-title">Sales operations</div>
+          <div id="nav-work"></div>
+          <div class="nav-title" style="margin-top: 23px">Insights</div>
+          <div id="nav-insights"></div>
+        </nav>
+        <div class="sideend">
+          <div class="demo"><span class="dot"></span>Demo · resets on reload</div>
+          <div class="profile">
+            <span class="avatar">MR</span>
+            <div><strong>Maya Rao</strong><small>Sales advisor</small></div>
+          </div>
+        </div>
+      </aside>
+      <button
+        class="shade"
+        data-act="navclose"
+        tabindex="-1"
+        aria-label="Close navigation"
+      ></button>
+      <div class="content">
+        <header class="topbar">
+          <div class="crumb">
+            <button
+              class="navtoggle"
+              data-act="navopen"
+              aria-label="Open navigation"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            ></button
+            ><span>Workspace</span><span data-icon="right"></span
+            ><strong id="breadcrumb">Overview</strong>
+          </div>
+<span class="hint">9 December 2026 · IST</span>
+        </header>
+        <main class="page" id="main" tabindex="-1"></main>
+      </div>
+    </div>
+    <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"></dialog>
+    <div class="toast" id="status" role="status" aria-live="polite"></div>
+    <script>
+'use strict';
+const today = '2026-12-09';
+const models = {'Vela VX AT':1400000, 'Terra EV Long Range':1800000};
+const customers = [
+  {id:'c1',name:'Aarav Shah',phone:'+91 ••••••1042',type:'Retail',vehicle:''},
+  {id:'c2',name:'Diya Kapoor',phone:'+91 ••••••2081',type:'Retail',vehicle:''},
+  {id:'c3',name:'Rohan Iyer',phone:'+91 ••••••3164',type:'Retail',vehicle:''},
+  {id:'c4',name:'Kaveri Logistics',phone:'+91 ••••••4005',type:'Fleet',vehicle:''},
+  {id:'c5',name:'Meera Nair',phone:'+91 ••••••5092',type:'Retail',vehicle:'Vela VX AT · HM-005'}
+];
+const enquiries = [
+  {id:'E1046',customer:'c5',model:'Vela VX AT',source:'Showroom',status:'Converted',note:'Vehicle delivered. Satisfaction call due.'},
+  {id:'E1042',customer:'c1',model:'Vela VX AT',source:'Website',status:'Qualified',note:'Family vehicle. Buying this month. Test automatic variant.'},
+  {id:'E1043',customer:'c2',model:'Vela VX AT',source:'Showroom',status:'Converted',note:'Pearl white preferred. Offer sent.'},
+  {id:'E1044',customer:'c3',model:'Terra EV Long Range',source:'Referral',status:'Converted',note:'Home charging reviewed. Finance coordination in progress.'},
+  {id:'E1045',customer:'c4',model:'Terra EV Long Range',source:'Phone',status:'Qualified',note:'Fleet interest for four units. Commercial review needed.'}
+];
+const stock = [
+  {id:'HM-001',model:'Vela VX AT',color:'Pearl white',status:'Available'},
+  {id:'HM-002',model:'Vela VX AT',color:'Graphite',status:'Available'},
+  {id:'HM-003',model:'Terra EV Long Range',color:'Ocean blue',status:'Allocated'},
+  {id:'HM-005',model:'Vela VX AT',color:'Silver',status:'Delivered'}
+];
+const drives = [{id:'T201',enquiry:'E1043',resource:'DEMO-V1',advisor:'Maya Rao',start:today+'T11:00',status:'Scheduled',feedback:''}];
+const quotes = [{id:'Q299',enquiry:'E1046',revision:1,total:1560000,discount:25000,expires:'2026-12-16',status:'Accepted'}, {id:'Q300',enquiry:'E1044',revision:1,total:1980000,discount:5000,expires:'2026-12-16',status:'Accepted'},{id:'Q301',enquiry:'E1043',revision:1,total:1560000,discount:25000,expires:'2026-12-16',status:'Issued'}];
+const gates = ['Financial terms verified','Pre-delivery inspection complete','Insurance evidence recorded','Registration evidence recorded'];
+const bookings = [{id:'B400',enquiry:'E1046',quote:'Q299',total:1560000,receipt:'DEMO-RCPT-040',unit:'HM-005',status:'Delivered',checks:[true,true,true,true],delivery:'2026-12-07'},{id:'B401',enquiry:'E1044',quote:'Q300',total:1980000,receipt:'DEMO-RCPT-041',unit:'HM-003',status:'Confirmed',checks:[false,true,false,false],delivery:''}];
+const tasks = [{id:'F501',customer:'c5',subject:'Post-delivery satisfaction call',status:'Open'}];
+const serviceRequests = [];
+const history = [{customer:'c3',text:'Booking B401 confirmed. Finance funding confirmation pending.'}];
+let state = {page:'home',query:'',status:'All',sequence:600,customer:null};
+let returnFocus;
+const main = document.querySelector('#main');
+const dialog = document.querySelector('#dialog');
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = value => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
+const customer = id => customers.find(c => c.id === id);
+const enquiry = id => enquiries.find(e => e.id === id);
+const nameFor = e => customer(e.customer).name;
+const nextId = prefix => prefix + (++state.sequence);
+const navs = [['home','Overview'],['enquiries','Enquiries'],['drives','Test drives'],['stock','Vehicle stock'],['bookings','Deals & bookings'],['customers','Customers'],['service','Aftersales'],['reports','Reports']];
+function button(action,label,id='',kind='outline') {
+  return '<button type="button" class="'+kind+'" data-act="'+action+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
+}
+function field(label,control) {
+  return '<label class="field">'+label+control+'</label>';
+}
+function input(name,value='',type='text',attrs='') {
+  return '<input name="'+name+'" value="'+esc(value)+'" type="'+type+'" '+attrs+'>';
+}
+function select(name,options) {
+  return '<select name="'+name+'">'+options.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(label)+'</option>').join('')+'</select>';
+}
+function heading(label,sub,action='') {
+  return '<div class="pagehead"><div><div class="smallcaps">Horizon Motors · Indiranagar</div><h1 tabindex="-1">'+esc(label)+'</h1><p class="sub">'+esc(sub)+'</p></div>'+action+'</div>';
+}
+function facts(items) {
+  return '<dl class="facts">'+items.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
+}
+function table(headers,rows) {
+  return '<div class="tablewrap" role="region" aria-label="'+esc(headers.join(', '))+'" tabindex="0"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(rows.length?'':'<p class="empty">No records match these filters.</p>')+'</div>';
+}
+function badge(text) { return '<span class="badge" data-status="'+esc(text)+'">'+esc(text)+'</span>'; }
+function notify(text) { document.querySelector('#status').textContent=text; }
+function closeDialog() {
+  dialog.close();
+  if (returnFocus?.isConnected) returnFocus.focus();
+  else main.querySelector('h1')?.focus();
+}
+function modal(title,body) {
+  if (!dialog.open) returnFocus=document.activeElement;
+  dialog.className='dialog';
+  dialog.innerHTML='<div class="dialoghead"><h2 id="dialog-title" tabindex="-1">'+esc(title)+'</h2>'+button('close','Close')+'</div>'+body;
+  if (!dialog.open) dialog.showModal();
+  (dialog.querySelector('[data-autofocus]') || dialog.querySelector('h2')).focus();
+}
+function form(id,body,label='Save') {
+  return '<form id="'+id+'"><div class="dialogbody stack">'+body+'<p role="alert" class="err"></p></div><div class="dialogfoot">'+button('close','Cancel')+'<button class="primary" type="submit">'+label+'</button></div></form>';
+}
+function hidden(name,value) { return input(name,value,'hidden'); }
+function eventFor(e,text) { history.unshift({customer:e.customer,text}); }
+function metric(label,value,action='',id='') {
+  const content='<small>'+esc(label)+'</small><strong>'+esc(value)+'</strong>';
+  return action?'<button class="card metric" data-act="'+action+'" data-id="'+id+'">'+content+'</button>':'<div class="card metric">'+content+'</div>';
+}
+function overview() {
+  const pending = bookings.filter(b => b.status === 'Confirmed');
+  const activeEnquiries = enquiries.filter(e =>
+    e.status !== 'Lost' && !bookings.some(b => b.enquiry === e.id && b.status === 'Delivered')
+  );
+  const todayDrives = drives
+    .filter(d => d.status === 'Scheduled' && d.start.startsWith(today))
+    .sort((a, b) => a.start.localeCompare(b.start));
+  const queue = activeEnquiries.slice(0, 4).map(e => {
+    const initials = nameFor(e).split(' ').slice(0, 2).map(part => part[0]).join('');
+    return '<div class="listrow queue-item"><span class="customer-monogram" aria-hidden="true">' +
+      esc(initials) + '</span><div class="listmain"><strong>' + esc(nameFor(e)) +
+      '</strong><small>' + esc(e.model) + '</small><div class="queue-meta">' + badge(e.status) +
+      '<small>' + esc(e.source) + ' · ' + esc(e.id) + '</small></div></div>' +
+      button('enquiry', 'Open enquiry', e.id) + '</div>';
+  }).join('');
+  const readiness = pending.map(b => {
+    const complete = b.checks.filter(Boolean).length;
+    const missing = gates.filter((gate, index) => !b.checks[index]);
+    return '<div class="readiness-item"><div class="listrow"><div class="listmain"><strong>' +
+      esc(nameFor(enquiry(b.enquiry))) + '</strong><small>' + esc(b.id) + ' · ' +
+      esc(b.unit || 'Allocation pending') + '</small></div>' +
+      button('booking', 'Review', b.id) + '</div><div class="readiness-bar" aria-hidden="true">' +
+      '<span style="width:' + (complete / gates.length * 100) + '%"></span></div>' +
+      '<div class="readiness-caption"><span>' + complete + ' of ' + gates.length +
+      ' checks complete</span><span>' + (missing.length ? 'Pending' : 'Ready') + '</span></div>' +
+      (missing.length ? '<p class="hint" style="margin-top:12px">' + esc(missing.join(' · ')) +
+      '</p>' : '') + '</div>';
+  }).join('');
+  const agenda = todayDrives.map(d =>
+    '<div class="agenda-item"><div class="agenda-time">' + esc(d.start.slice(11)) +
+    '<small>IST · 30 minutes</small></div><strong style="margin-top:14px">' +
+    esc(nameFor(enquiry(d.enquiry))) + '</strong><p>' + esc(enquiry(d.enquiry).model) +
+    ' · ' + esc(d.resource) + '</p>' + button('enquiry', 'Open enquiry', d.enquiry) + '</div>'
+  ).join('');
+  return heading('Dealership workspace', 'A clear view of today’s customer conversations and vehicle handovers.',
+    button('new', 'New enquiry', '', 'primary')) +
+    '<div class="metrics">' +
+    metric('Active enquiries', enquiries.filter(e => !['Converted', 'Lost'].includes(e.status)).length, 'nav', 'enquiries') +
+    metric('Scheduled drives', drives.filter(d => d.status === 'Scheduled').length, 'nav', 'drives') +
+    metric('Confirmed bookings', pending.length, 'nav', 'bookings') +
+    metric('Available stock', stock.filter(s => s.status === 'Available').length, 'nav', 'stock') +
+    '</div><div class="workspace-layout"><div class="workspace-main">' +
+    '<section class="card sectionpad"><div class="sectionhead"><div><h2>Customer worklist</h2>' +
+    '<p>Enquiries and purchases in progress</p></div>' +
+    button('nav', 'View all enquiries', 'enquiries', 'action') + '</div>' +
+    (queue || '<p class="empty">No active enquiries.</p>') + '</section>' +
+    '<section class="card sectionpad"><div class="sectionhead"><h2>Delivery readiness</h2>' +
+    button('nav', 'View bookings', 'bookings', 'action') + '</div>' +
+    (readiness || '<p class="empty">No confirmed bookings awaiting handover.</p>') + '</section></div>' +
+    '<div class="workspace-rail"><section class="card sectionpad"><div class="sectionhead">' +
+    '<div><h2>Today’s test drives</h2><p>9 December · Indiranagar</p></div></div>' +
+    (agenda || '<p class="hint">No more test drives scheduled today.</p>') +
+    '<div style="margin-top:14px">' + button('schedule', 'Schedule a drive', '', 'action') +
+    '</div></section><section class="card sectionpad"><div class="sectionhead"><h2>Stock at a glance</h2></div>' +
+    '<div class="stock-grid">' + ['Available', 'Allocated', 'Delivered'].map(status =>
+      '<div class="stock-summary"><small>' + status + '</small><strong>' +
+      stock.filter(unit => unit.status === status).length + '</strong></div>'
+    ).join('') + '</div><div style="margin-top:14px">' +
+    button('nav', 'Open vehicle stock', 'stock', 'action') + '</div></section></div></div>';
+}
+
+function enquiryPage() {
+  const rows=enquiries.filter(e=>(state.status==='All'||e.status===state.status)&&(nameFor(e)+' '+e.model+' '+e.id).toLowerCase().includes(state.query.toLowerCase()));
+  return heading('Enquiries','Capture purchase intent and keep the next customer action clear.',button('new','New enquiry','','primary'))+
+    '<div class="toolbar"><label class="searchfield"><input id="query" aria-label="Search enquiries" value="'+esc(state.query)+'" placeholder="Search customer, model or enquiry"></label>'+field('Status','<select id="status-filter">'+['All','New','Contacted','Qualified','Converted','Lost'].map(s=>'<option'+(s===state.status?' selected':'')+'>'+s+'</option>').join('')+'</select>')+'</div>'+
+    '<section class="card" id="enquiry-table">'+table(['Customer','Vehicle interest','Source','Status',''],rows.map(e=>[esc(nameFor(e)),esc(e.model),esc(e.source),badge(e.status),button('enquiry','Open',e.id)]))+'</section>';
+}
+function drivePage() {
+  return heading('Test drives','Each appointment reserves a demonstrator and an advisor. Times are IST.',button('schedule','Schedule drive','','primary'))+
+    '<section class="card">'+table(['Customer','Start (IST)','Vehicle','Advisor','Status',''],drives.map(d=>[esc(nameFor(enquiry(d.enquiry))),esc(d.start.replace('T',' · ')),esc(d.resource),esc(d.advisor),badge(d.status),d.status==='Scheduled'?button('finish-drive','Record outcome',d.id)+button('cancel-drive','Cancel',d.id):esc(d.feedback)]))+'</section>';
+}
+function stockPage() {
+  return heading('Vehicle stock','Sellable units at Indiranagar. Demo inventory, refreshed in this session.')+
+    '<div class="notice">Demonstrators DEMO-V1 and DEMO-E1 are reserved through Test drives. Customer stock units are allocated through a confirmed booking.</div>'+
+    '<section class="card">'+table(['Stock ID','Model and variant','Color','Availability'],stock.map(s=>[esc(s.id),esc(s.model),esc(s.color),badge(s.status)]))+'</section>';
+}
+function commercialPage() {
+  return heading('Deals & bookings','Issued offers, stock allocations and delivery readiness.')+
+    '<section class="card sectionpad"><div class="sectionhead"><h2>Bookings</h2></div>'+table(['Booking','Customer','Vehicle','Value','State',''],bookings.map(b=>[esc(b.id),esc(nameFor(enquiry(b.enquiry))),esc(b.unit||'Allocation pending'),money(b.total),badge(b.status),button('booking','Review',b.id)]))+'</section>'+
+    '<section class="card sectionpad" style="margin-top:20px"><div class="sectionhead"><h2>Quotations</h2></div>'+table(['Quote','Customer','Revision','Total','Status',''],quotes.map(q=>[esc(q.id),esc(nameFor(enquiry(q.enquiry))),String(q.revision),money(q.total),badge(q.status),button('quote','Open',q.id)]))+'</section>';
+}
+function customersPage() {
+  return heading('Customers','Retail buyers and fleet organizations keep their purchase history.')+'<section class="card">'+table(['Customer','Type','Contact','Owned vehicle',''],customers.map(c=>[esc(c.name),esc(c.type),esc(c.phone),esc(c.vehicle||'—'),button('customer','History',c.id)]))+'</section>';
+}
+function aftersalesPage() {
+  return heading('Aftersales','Satisfaction calls and service appointment requests.')+
+    '<section class="card sectionpad"><div class="sectionhead"><h2>Follow-up tasks</h2></div>'+table(['Customer','Task','State',''],tasks.map(t=>[esc(customer(t.customer).name),esc(t.subject),badge(t.status),t.status==='Open'?button('task','Complete',t.id):'']))+'</section>'+
+    '<section class="card sectionpad" style="margin-top:20px"><div class="sectionhead"><h2>Service requests</h2></div>'+table(['Customer','Preferred date','State'],serviceRequests.map(r=>[esc(customer(r.customer).name),esc(r.date),badge('Requested · capacity confirmation pending')]))+'</section>';
+}
+function reportPage() {
+  const delivered=bookings.filter(b=>b.status==='Delivered');
+  return heading('Branch reports','All demo dates · Indiranagar · INR. Select a count to inspect its source records.')+
+    '<div class="metrics">'+metric('Booking confirmations',bookings.length,'report','bookings')+metric('Delivered units',delivered.length,'report','delivered')+
+    metric('Delivered order value',money(delivered.reduce((sum,b)=>sum+b.total,0)))+metric('Issued quotations',quotes.filter(q=>q.status==='Issued').length,'report','quotes')+'</div>'+
+    '<section class="card sectionpad"><h2>How these figures are counted</h2><div class="sumline"><span>Booking confirmations</span><span>Confirmed booking records in demo history</span></div><div class="sumline"><span>Delivered units</span><span>Completed handovers</span></div><div class="sumline"><span>Delivered order value</span><span>Accepted offer total for handed-over vehicles</span></div><p class="hint" style="margin-top:16px">Production reports add branch, advisor, model and period filters with a shared computation snapshot. Quote values include illustrative registration and insurance estimates.</p></section>';
+}
+const pages={home:overview,enquiries:enquiryPage,drives:drivePage,stock:stockPage,bookings:commercialPage,customers:customersPage,service:aftersalesPage,reports:reportPage};
+function render(focus=false) {
+  document.querySelector('#nav-work').innerHTML=navs.slice(0,7).map(([id,label])=>'<button class="navitem" data-act="nav" data-id="'+id+'"'+(id===state.page?' aria-current="page"':'')+'>'+label+'</button>').join('');
+  document.querySelector('#nav-insights').innerHTML='<button class="navitem" data-act="nav" data-id="reports"'+(state.page==='reports'?' aria-current="page"':'')+'>Reports</button>';
+  main.innerHTML=pages[state.page]();
+  document.querySelector('#breadcrumb').textContent=navs.find(n=>n[0]===state.page)[1];
+  document.title='Fieldwork Auto · '+navs.find(n=>n[0]===state.page)[1];
+  if(focus) main.querySelector('h1').focus();
+}
+function go(page) {
+  if(dialog.open) dialog.close();
+  state.page=page;
+  document.querySelector('#app').classList.remove('navopen');
+  document.querySelector('.navtoggle').setAttribute('aria-expanded','false');
+  render(true);
+}
+function showEnquiry(id) {
+  const e=enquiry(id),c=customer(e.customer);
+  modal(c.name,'<div class="dialogbody">'+facts([['Enquiry',e.id],['Vehicle interest',e.model],['Status',e.status],['Source',e.source],['Owner','Maya Rao'],['Contact',c.phone]])+'<div class="hintbox">'+esc(e.note)+'</div><div class="flexactions">'+button('schedule','Schedule test drive',e.id)+
+    (c.type==='Retail'?button('prepare','Prepare quotation',e.id):'<p class="hint">Fleet quantity and commercial terms need a fleet-sales review.</p>')+
+    button('customer','Customer history',c.id)+'</div></div>');
+}
+function newEnquiry() {
+  modal('New vehicle enquiry',form('enquiry-form',
+    field('Customer name',input('name','','text','required maxlength="100" data-autofocus'))+
+    field('Contact phone',input('phone','','tel','required maxlength="30"'))+
+    field('Vehicle interest',select('model',Object.keys(models).map(m=>[m,m])))+
+    field('Source',select('source',['Showroom','Website','Phone','Referral'].map(s=>[s,s])))+
+    field('Customer match decision',select('match',[['','New customer, or select a match'],...customers.map(c=>[c.id,c.name+' · '+c.phone])]))+
+    '<label class="checklabel"><input type="checkbox" name="separate"> Create a separate customer if this phone is shared</label>','Create enquiry'));
+}
+function schedule(id='') {
+  modal('Schedule test drive',form('drive-form',
+    field('Enquiry',select('enquiry',enquiries.map(e=>[e.id,nameFor(e)+' · '+e.model])))+
+    field('Demonstrator',select('resource',[['DEMO-V1','DEMO-V1 · Vela automatic'],['DEMO-E1','DEMO-E1 · Terra EV']]))+
+    field('Advisor',select('advisor',[['Maya Rao','Maya Rao'],['Arjun Mehta','Arjun Mehta']]))+
+    field('Start time · IST',input('start',today+'T11:00','datetime-local','required min="'+today+'T09:00"'))+
+    '<p class="hint">Each appointment lasts 30 minutes. Both advisor and demonstrator must be available.</p>','Reserve slot'));
+  if(id) dialog.querySelector('[name=enquiry]').value=id;
+}
+function prepare(id) {
+  const e=enquiry(id);
+  if(!['Qualified','Converted'].includes(e.status)) {
+    modal('Qualify enquiry',form('qualify-form',hidden('id',id)+field('Qualification evidence', '<textarea name="note" required rows="4" placeholder="Need, timing and reachable contact"></textarea>'),'Qualify'));
+    return;
+  }
+  modal('Prepare quotation',form('quote-form',hidden('id',id)+
+    facts([['Customer',nameFor(e)],['Vehicle',e.model],['Vehicle price',money(models[e.model])],['Registration estimate',money(120000)],['Insurance estimate',money(45000)],['Accessories',money(20000)]])+
+    field('Discount in INR',input('discount',25000,'number','min="0" max="100000" step="1" required'))+
+    field('Valid until',input('expires','2026-12-16','date','required min="'+today+'"'))+
+    '<p class="hint">Above ₹25,000 requires a manager approval request. Standard sample offer total is ₹15,60,000 for Vela.</p>','Save quotation'));
+}
+function showQuote(id) {
+  const q=quotes.find(q=>q.id===id),e=enquiry(q.enquiry),booked=bookings.find(b=>b.quote===id);
+  modal('Quotation '+q.id,'<div class="dialogbody">'+facts([['Customer',nameFor(e)],['Vehicle',e.model],['Revision',String(q.revision)],['Offer total',money(q.total)],['Valid until',q.expires],['Status',q.status]])+
+    '<p class="hint">Sample values include estimated registration and insurance charges.</p><div class="flexactions">'+
+    (booked?button('booking','Open booking',booked.id):q.status==='Issued'?button('book','Confirm acceptance & book',q.id,'primary'):'<p class="blocker">Manager approval is pending. Booking becomes available after authorized issue.</p>')+'</div></div>');
+}
+function book(id) {
+  const q=quotes.find(q=>q.id===id),e=enquiry(q.enquiry);
+  modal('Confirm booking',form('booking-form',hidden('id',id)+facts([['Customer',nameFor(e)],['Accepted offer',q.id+' · revision '+q.revision],['Total',money(q.total)]])+
+    field('Allocate stock',select('unit',[['','Allocation pending'],...stock.filter(s=>s.status==='Available'&&s.model===e.model).map(s=>[s.id,s.id+' · '+s.color])]))+
+    field('Verified deposit in INR',input('deposit',25000,'number','required min="25000" max="'+q.total+'"'))+
+    field('Demo receipt reference',input('receipt','','text','required placeholder="DEMO-RCPT-042" maxlength="80"'))+
+    '<label class="checklabel"><input type="checkbox" name="accept" required> Customer accepted this quote revision</label>'+
+    '<p class="hint">Receipt verification is simulated for design review. The production cashier or payment provider supplies verified evidence.</p>','Confirm booking'));
+}
+function showBooking(id) {
+  const b=bookings.find(b=>b.id===id),e=enquiry(b.enquiry);
+  modal('Booking '+id,'<div class="dialogbody">'+facts([['Customer',nameFor(e)],['Vehicle',e.model],['Allocated unit',b.unit||'Pending'],['Offer total',money(b.total)],['Receipt',b.receipt],['State',b.status]])+
+    '<h3 style="margin:18px 0">Delivery readiness</h3>'+
+    gates.map((g,i)=>'<div class="sumline"><span>'+esc(g)+'</span><strong class="'+(b.checks[i]?'':'blocker')+'">'+(b.checks[i]?'Complete':'Pending')+'</strong></div>').join('')+
+    '<div class="flexactions">'+(b.status==='Confirmed'?(b.unit?'':button('allocate','Allocate stock',id))+button('checks','Update demo evidence',id)+button('deliver','Record handover',id,'primary'):'<p>Handover recorded on '+esc(b.delivery)+'. Ownership and satisfaction task created.</p>')+'</div></div>');
+}
+function updateChecks(id) {
+  const b=bookings.find(b=>b.id===id);
+  modal('Delivery evidence',form('checks-form',hidden('id',id)+'<div class="notice">Design simulation. In production, finance, stock and delivery roles provide the evidence for their own gates.</div><div class="checklist">'+gates.map((g,i)=>'<label><input type="checkbox" name="g'+i+'"'+(b.checks[i]?' checked':'')+'>'+g+'</label>').join('')+'</div>','Save evidence'));
+}
+function deliver(id) {
+  const b=bookings.find(b=>b.id===id);
+  const missing=gates.filter((g,i)=>!b.checks[i]);
+  if(!b.unit) missing.unshift('Allocated stock unit');
+  if(missing.length) {
+    modal('Handover blocked','<div class="dialogbody"><p>Complete the following checks before handover.</p><ul>'+missing.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+button('booking','Back to booking',id)+'</div>');
+    return;
+  }
+  modal('Record handover',form('delivery-form',hidden('id',id)+facts([['Customer',nameFor(enquiry(b.enquiry))],['Stock unit',b.unit]])+
+    field('Actual handover date',input('date',today,'date','required max="'+today+'"'))+
+    field('Odometer · km',input('odometer',18,'number','required min="0" max="1000000"'))+
+    '<label class="checklabel"><input type="checkbox" name="ack" required> Customer handover acknowledgment recorded</label>','Complete handover'));
+}
+function showCustomer(id) {
+  const c=customer(id);
+  modal(c.name,'<div class="dialogbody">'+facts([['Type',c.type],['Contact',c.phone],['Owned vehicle',c.vehicle||'Purchase in progress']])+
+    '<h3 style="margin:20px 0 10px">Customer history</h3>'+
+    (history.filter(h=>h.customer===id).map(h=>'<div class="hintbox">'+esc(h.text)+'</div>').join('')||'<p class="hint">No activity recorded yet.</p>')+
+    (c.vehicle?'<div class="flexactions">'+button('service-request','Request service visit',id)+'</div>':'')+'</div>');
+}
+const actions={
+  allocate:id=>{
+    const b=bookings.find(b=>b.id===id),e=enquiry(b.enquiry);
+    modal('Allocate stock',form('allocation-form',hidden('id',id)+field('Available unit',select('unit',stock.filter(s=>s.status==='Available'&&s.model===e.model).map(s=>[s.id,s.id+' · '+s.color]))),'Allocate'));
+  },
+  nav:go,close:closeDialog,new:newEnquiry,enquiry:showEnquiry,schedule,prepare,quote:showQuote,book,
+  booking:showBooking,checks:updateChecks,deliver,customer:showCustomer,
+  'cancel-drive':id=>{drives.find(d=>d.id===id).status='Cancelled';render();notify('Test drive cancelled. Resource slot released.');},
+  'finish-drive':id=>modal('Test-drive outcome',form('outcome-form',hidden('id',id)+field('Outcome',select('outcome',[['Completed','Completed'],['No-show','No-show']]))+field('Feedback and next action','<textarea name="feedback" required rows="4"></textarea>'),'Record outcome')),
+  task:id=>{tasks.find(t=>t.id===id).status='Completed';render();notify('Follow-up completed.');},
+  'service-request':id=>modal('Request service visit',form('service-form',hidden('id',id)+field('Preferred date',input('date',today,'date','required min="'+today+'"'))+'<p class="hint">Workshop capacity confirmation follows this request.</p>','Submit request')),
+  report:kind=>{
+    const rows=kind==='quotes'?quotes:kind==='delivered'?bookings.filter(b=>b.status==='Delivered'):bookings;
+    modal('Report source records','<div class="dialogbody">'+table(['Record','Customer','Value'],rows.map(r=>[button(kind==='quotes'?'quote':'booking',r.id,r.id),esc(nameFor(enquiry(r.enquiry))),money(r.total)]))+'</div>');
+  },
+  navopen:()=>{document.querySelector('#app').classList.add('navopen');document.querySelector('.navtoggle').setAttribute('aria-expanded','true');document.querySelector('.mobile-close').focus();},
+  navclose:()=>{document.querySelector('#app').classList.remove('navopen');document.querySelector('.navtoggle').setAttribute('aria-expanded','false');document.querySelector('.navtoggle').focus();}
+};
+document.addEventListener('click',event=>{
+  const control=event.target.closest('[data-act]');
+  if(control) actions[control.dataset.act]?.(control.dataset.id);
+});
+dialog.addEventListener('cancel',event=>{event.preventDefault();closeDialog();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!dialog.open) actions.navclose();});
+document.addEventListener('input',event=>{
+  if(event.target.id==='query') {
+    const input=event.target,position=input.selectionStart;
+    state.query=input.value;render();
+    const replacement=document.querySelector('#query');replacement.focus();replacement.setSelectionRange(position,position);
+  }
+});
+document.addEventListener('change',event=>{if(event.target.id==='status-filter'){state.status=event.target.value;render();document.querySelector('#status-filter').focus();}});
+document.addEventListener('submit',event=>{
+  event.preventDefault();
+  const f=event.target;
+  const formId=f.getAttribute('id');
+  if(!f.reportValidity()) return;
+  const d=Object.fromEntries(new FormData(f));
+  const fail=message=>{f.querySelector('.err').textContent=message;};
+  if(formId==='enquiry-form') {
+    if(!d.name.trim()||!d.phone.trim()) return fail('Enter the customer name and contact phone.');
+    const matched=customers.find(c=>c.phone.replace(/\D/g,'')===d.phone.replace(/\D/g,''));
+    if(matched&&!d.match&&!d.separate) return fail('This phone matches '+matched.name+'. Select that customer or confirm a shared phone.');
+    let c=d.match?customer(d.match):null;
+    if(!c){c={id:nextId('C'),name:d.name.trim(),phone:d.phone.trim(),type:'Retail',vehicle:''};customers.push(c);}
+    const e={id:nextId('E'),customer:c.id,model:d.model,source:d.source,status:'New',note:'Qualification pending.'};
+    enquiries.unshift(e);eventFor(e,'Vehicle enquiry captured.');render();showEnquiry(e.id);notify('Enquiry created.');
+  }
+  if(formId==='qualify-form') {
+    if(!d.note.trim()) return fail('Record the customer need and purchase timing.');
+    const e=enquiry(d.id);e.note=d.note.trim();e.status='Qualified';render();prepare(e.id);
+  }
+  if(formId==='drive-form') {
+    const e=enquiry(d.enquiry),expected=e.model==='Vela VX AT'?'DEMO-V1':'DEMO-E1';
+    if(d.resource!==expected) return fail('Choose the demonstrator for the selected vehicle interest.');
+    const start=new Date(d.start+':00+05:30').getTime();
+    if(drives.some(a=>a.status==='Scheduled'&&(a.resource===d.resource||a.advisor===d.advisor)&&Math.abs(new Date(a.start+':00+05:30').getTime()-start)<30*60000))
+      return fail('That demonstrator or advisor already has an overlapping appointment. Choose another time or advisor.');
+    drives.push({id:nextId('T'),enquiry:e.id,resource:d.resource,advisor:d.advisor,start:d.start,status:'Scheduled',feedback:''});
+    eventFor(e,'Test drive scheduled for '+d.start.replace('T',' ')+' IST.');closeDialog();render();notify('Test-drive slot reserved.');
+  }
+  if(formId==='outcome-form') {
+    if(!d.feedback.trim()) return fail('Record feedback and a next action.');
+    const a=drives.find(a=>a.id===d.id);
+    if(a.status!=='Scheduled') return fail('This appointment already has an outcome.');
+    a.status=d.outcome;a.feedback=d.feedback.trim();
+    tasks.push({id:nextId('F'),customer:enquiry(a.enquiry).customer,subject:d.outcome==='Completed'?'Follow up after test drive':'Call after missed test drive',status:'Open'});
+    eventFor(enquiry(a.enquiry),'Test drive '+d.outcome.toLowerCase()+'. '+a.feedback);
+    closeDialog();render();notify('Outcome and follow-up recorded.');
+  }
+  if(formId==='quote-form') {
+    const e=enquiry(d.id),discount=Number(d.discount);
+    const q={id:nextId('Q'),enquiry:e.id,revision:1,total:models[e.model]+185000-discount,discount,expires:d.expires,status:discount>25000?'Pending approval':'Issued'};
+    quotes.push(q);e.status='Converted';eventFor(e,'Quotation '+q.id+' prepared at '+money(q.total)+'.');render();showQuote(q.id);
+  }
+  if(formId==='booking-form') {
+    const q=quotes.find(q=>q.id===d.id),e=enquiry(q.enquiry);
+    if(bookings.some(b=>b.quote===q.id)) return fail('This quotation already has a booking.');
+    if(q.status!=='Issued'||q.expires<today) return fail('An issued and valid quotation is required.');
+    if(!d.receipt.trim()) return fail('Enter a demo receipt reference.');
+    if(bookings.some(b=>b.receipt===d.receipt.trim())) return fail('That receipt reference has already been used.');
+    const unit=stock.find(s=>s.id===d.unit);
+    if(unit&&(unit.status!=='Available'||unit.model!==e.model)) return fail('The stock unit is unavailable. Refresh your selection.');
+    if(unit) unit.status='Allocated';
+    q.status='Accepted';
+    const b={id:nextId('B'),enquiry:e.id,quote:q.id,total:q.total,receipt:d.receipt.trim(),unit:d.unit,status:'Confirmed',checks:[false,false,false,false],delivery:''};
+    bookings.push(b);eventFor(e,'Booking '+b.id+' confirmed against '+q.id+' revision '+q.revision+'.');render();showBooking(b.id);notify('Booking confirmed and selected vehicle allocated.');
+  }
+  if(formId==='allocation-form') {
+    const b=bookings.find(b=>b.id===d.id),unit=stock.find(s=>s.id===d.unit);
+    if(!unit||unit.status!=='Available'||b.unit||b.status!=='Confirmed'||unit.model!==enquiry(b.enquiry).model) return fail('No compatible unit is available for this booking.');
+    unit.status='Allocated';b.unit=unit.id;render();showBooking(b.id);notify('Vehicle allocated.');
+  }
+  if(formId==='checks-form') {
+    const b=bookings.find(b=>b.id===d.id);b.checks=gates.map((_,i)=>Boolean(d['g'+i]));render();showBooking(b.id);notify('Demo readiness evidence updated.');
+  }
+  if(formId==='delivery-form') {
+    const b=bookings.find(b=>b.id===d.id),unit=stock.find(s=>s.id===b.unit);
+    if(b.status!=='Confirmed'||!unit||unit.status!=='Allocated'||!b.checks.every(Boolean)) return fail('Refresh the booking and complete all readiness checks.');
+    b.status='Delivered';b.delivery=d.date;unit.status='Delivered';
+    const e=enquiry(b.enquiry),c=customer(e.customer);c.vehicle=e.model+' · '+unit.id;
+    tasks.push({id:nextId('F'),customer:c.id,subject:'Post-delivery satisfaction call',status:'Open'});
+    eventFor(e,'Vehicle '+unit.id+' handed over on '+d.date+'. Odometer '+d.odometer+' km.');render();showBooking(b.id);notify('Handover, ownership and follow-up recorded.');
+  }
+  if(formId==='service-form') {
+    serviceRequests.push({customer:d.id,date:d.date});history.unshift({customer:d.id,text:'Service visit requested for '+d.date+'.'});closeDialog();go('service');notify('Service visit requested. Workshop confirmation pending.');
+  }
+});
+document.querySelector('.mobile-close').innerHTML='×';
+document.querySelector('.navtoggle').innerHTML='☰';
+document.querySelectorAll('[data-icon]').forEach(node=>node.remove());
+render();
+</script></body></html>
