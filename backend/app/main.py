@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from pymongo import AsyncMongoClient
 from pymongo.errors import (
     ConfigurationError,
@@ -37,7 +38,7 @@ from .operations import router as operations_router
 from .privacy import router as privacy_router
 from .schema_setup import initialize_database, require_database_schema
 from .services.operational_alerts import CONFLICTS
-from .settings import database_settings, deployment_mode
+from .settings import database_settings, deployment_mode, setting
 from .sharing import router as sharing_router
 from .worklists import router as worklists_router
 from .workspace import ZONE as ZONE
@@ -101,6 +102,21 @@ def create_app(uri=None, database=None):
     app.include_router(privacy_router)
     app.include_router(worklists_router)
     configure_access(app, require_login=mode == "production")
+    allowed_origins = [
+        origin.strip().rstrip("/")
+        for origin in (setting("CORS_ALLOWED_ORIGINS") or "").split(",")
+        if origin.strip()
+    ]
+    if allowed_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=allowed_origins,
+            allow_credentials=False,
+            allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+            allow_headers=["Content-Type", "If-Match", "Idempotency-Key", "X-Fieldwork-Scope",
+                           "X-CSRF-Token", "X-Fieldwork-Search"],
+            expose_headers=["ETag", "X-Request-ID"],
+        )
     app.middleware("http")(log_api_request)
 
     @app.exception_handler(ApplicationError)

@@ -75,6 +75,8 @@ Under **Catalogue**, staff with catalogue permissions can maintain branch varian
 
 For an HTTPS environment, set `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` and `FIELDWORK_WEB_ORIGIN`. Register `/api/v1/access/callback` at the application origin with the identity provider and enforce the dealership's MFA policy there. Start with a provisioned membership in MongoDB containing the issuer, subject, organization, branch, active status and explicit permissions. The scoped access API can then manage memberships for an authorized administrator.
 
+For a separately hosted web client, set the API's `CORS_ALLOWED_ORIGINS` to a comma-separated list of exact HTTPS frontend origins, such as `https://auto-crm-alpha.vercel.app`. Add production and preview origins explicitly. The API does not enable cross-origin access when this setting is empty.
+
 Memberships with `record_scope=Assigned` require an `advisor` and restrict sales records to that advisor’s assigned work. Branch-scoped memberships still require explicit endpoint permissions. For approved cross-branch access, grant `customers.share` to the responsible staff. Customer shares provide a revocable summary, while a handoff records the reason and keeps the original enquiry in its home branch. Finance files require the finance and document permissions. Access changes take effect on subsequent requests and downloads.
 
 ## Connect dealership services

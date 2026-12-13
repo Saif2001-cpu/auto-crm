@@ -1,3 +1,7 @@
+const apiBase = import.meta.env.VITE_API_ORIGIN
+  ? import.meta.env.VITE_API_ORIGIN.replace(/\/+$/, '') + '/api/v1'
+  : '/api/v1'
+
 function validationMessage(issue) {
   if (issue.type === 'string_pattern_mismatch' && issue.loc.at(-1) === 'phone') {
     return 'Enter a phone number with 8 to 15 digits.'
@@ -10,7 +14,7 @@ function validationMessage(issue) {
 
 export function createApi({ accessHeaders = {}, onSessionExpired, transport = fetch } = {}) {
   async function request(path, method = 'GET', data, headers, signal) {
-    const response = await transport('/api/v1' + path, {
+    const response = await transport(apiBase + path, {
       method,
       signal,
       headers: { ...accessHeaders, ...(data && { 'Content-Type': 'application/json' }), ...headers },
@@ -37,7 +41,7 @@ export function createApi({ accessHeaders = {}, onSessionExpired, transport = fe
   }
 
   async function download(path, filename = 'fieldwork-export.csv', headers = {}) {
-    const response = await transport('/api/v1' + path, { headers: { ...accessHeaders, ...headers } })
+    const response = await transport(apiBase + path, { headers: { ...accessHeaders, ...headers } })
     if (!response.ok) throw new Error('The export is unavailable.')
     const url = URL.createObjectURL(await response.blob())
     const link = document.createElement('a')
@@ -49,7 +53,7 @@ export function createApi({ accessHeaders = {}, onSessionExpired, transport = fe
 
   async function uploadEvidence(bookingId, category, file) {
     const query = new URLSearchParams({ category, filename: file.name })
-    const response = await transport('/api/v1/bookings/' + bookingId + '/evidence?' + query, {
+    const response = await transport(apiBase + '/bookings/' + bookingId + '/evidence?' + query, {
       method: 'POST', headers: { ...accessHeaders, 'Content-Type': file.type }, body: file,
     })
     const result = await response.json()
