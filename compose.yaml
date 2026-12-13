@@ -1,9 +1,24 @@
 services:
   mongo:
     image: mongo:8.0
+    command: ["mongod", "--replSet", "fieldwork", "--bind_ip_all"]
     ports:
       - "127.0.0.1:27017:27017"
     volumes:
       - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { if (!db.hello().isWritablePrimary) quit(1) } catch (_) { quit(1) }"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  mongo-init:
+    image: mongo:8.0
+    depends_on:
+      mongo:
+        condition: service_started
+    restart: on-failure
+    entrypoint: ["mongosh", "mongodb://mongo:27017/?directConnection=true", "--quiet", "--eval"]
+    command:
+      - 'try { rs.status() } catch (error) { if (error.code !== 94) throw error; rs.initiate({_id: "fieldwork", members: [{_id: 0, host: "mongo:27017"}]}) }'
 volumes:
   mongo_data:

@@ -4,4 +4,6 @@ __pycache__/
 node_modules/
 dist/
 .env
+/backend/.env
+/atlas-credentials.env
 .DS_Store
